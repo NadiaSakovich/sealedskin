@@ -45,7 +45,7 @@ function Brand({ size = 34 }: { size?: number }) {
       }}
     >
       <Logo size={size} />
-      <span className="font-head font-semibold text-[18px] tracking-[-0.02em] text-ss-ink">SealedSkin</span>
+      <span className="max-[359px]:hidden font-head font-semibold text-[18px] tracking-[-0.02em] text-ss-ink">SealedSkin</span>
     </Link>
   );
 }
@@ -59,7 +59,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-ss-panel/[0.86] backdrop-blur-[10px] backdrop-saturate-[1.4] border-b border-ss-hairline">
-      <div className="max-w-[1080px] mx-auto px-[22px] py-3 flex items-center justify-between gap-4">
+      <div className="max-w-[1080px] mx-auto px-[22px] py-3 flex items-center justify-between gap-4 max-[374px]:gap-2.5">
         <Brand size={34} />
 
         <nav className="hidden md:flex items-center gap-[22px]">
@@ -77,9 +77,12 @@ export function SiteHeader() {
           <AccountControl />
         </nav>
 
-        {/* Narrow screens: the account control lives beside the hamburger, not
-            inside the menu it opens. */}
-        <div className="md:hidden flex items-center gap-2">
+        {/* Narrow screens: the theme switch and the account control live beside
+            the hamburger, not inside the menu it opens. Three controls plus the
+            brand need 371px, so under 375 the gaps tighten, and under 360 the
+            wordmark gives way (see Brand) - the logo alone still links home. */}
+        <div className="md:hidden flex items-center gap-2 max-[374px]:gap-1.5">
+          <ThemeToggle />
           <AccountControl compact />
           <button
             type="button"
@@ -106,9 +109,6 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <div className="mt-1 border-t border-ss-hairline pt-1">
-            <ThemeToggle full />
-          </div>
         </div>
       )}
     </header>

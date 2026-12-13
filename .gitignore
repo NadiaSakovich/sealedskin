@@ -59,3 +59,7 @@ notes.txt
 # of the app. `skills-lock.json` IS committed, so what was installed is recorded.
 /.agents/
 /.claude/skills/
+
+# Instagram / social post artwork. Sources and exports for the profile, not part
+# of the site or the build, so it stays local.
+/instagram/

@@ -78,7 +78,10 @@ export function RoutineView({
         </div>
       )}
 
-      <div className="flex items-center justify-between mt-6">
+      {/* "See recommended products" is the longest CTA in the flow and does not
+          fit beside Back on a phone, so under 480px the two stack, centred,
+          with the primary action on top. */}
+      <div className="flex flex-col-reverse items-center gap-3 mt-6 min-[480px]:flex-row min-[480px]:justify-between">
         <Button variant="ghost" onClick={onBack}><Arrow back /> Back</Button>
         <Button onClick={onContinue}>See recommended products <Arrow /></Button>
       </div>

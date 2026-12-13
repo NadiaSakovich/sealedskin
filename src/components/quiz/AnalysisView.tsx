@@ -4,8 +4,11 @@ import { Arrow } from "../ui/Arrow";
 
 function DotMeter({ label, level, value }: Omit<Meter, "key">) {
   return (
-    <div className="flex-1 min-w-0">
-      <div className="font-mono text-[10px] tracking-[0.06em] uppercase text-ss-ink-faint mb-[7px]">{label}</div>
+    // Label / bar / value share the parent's three rows (subgrid), so the bars
+    // of all meters sit on one line however the text above or below wraps. A
+    // short label is pushed down against its bar (self-end).
+    <div className="min-w-0 grid grid-cols-[minmax(0,1fr)] grid-rows-subgrid row-span-3 gap-0">
+      <div className="self-end font-mono text-[10px] tracking-[0.06em] uppercase text-ss-ink-faint mb-[7px]">{label}</div>
       <div className="flex gap-1 mb-[6px]">
         {[0, 1, 2, 3].map((i) => (
           <span key={i} className={`flex-1 h-[5px] rounded-full ${i <= level ? "bg-ss-accent" : "bg-ss-track"}`} />
@@ -41,7 +44,7 @@ export function AnalysisView({ result, onContinue, onBack, onEditSkin }: Props) 
         <p className="text-[15px] leading-[1.5] text-ss-ink-soft m-0 [text-wrap:pretty]">{result.subhead}</p>
       </div>
 
-      <div className="flex gap-[18px] px-5 py-[18px] rounded-2xl bg-ss-surface border border-ss-hairline mb-6">
+      <div className="grid grid-flow-col auto-cols-fr grid-rows-[auto_auto_auto] gap-x-[18px] px-5 py-[18px] rounded-2xl bg-ss-surface border border-ss-hairline mb-6">
         {result.meters.map(({ key, ...rest }) => (
           <DotMeter key={key} {...rest} />
         ))}
@@ -60,7 +63,7 @@ export function AnalysisView({ result, onContinue, onBack, onEditSkin }: Props) 
         from. Then we turn all of this into a routine.
       </p>
 
-      <div className="flex items-center justify-between mt-6">
+      <div className="flex flex-col-reverse items-center gap-3 mt-6 min-[480px]:flex-row min-[480px]:justify-between">
         <Button variant="ghost" onClick={onBack}>
           <Arrow back /> Back
         </Button>

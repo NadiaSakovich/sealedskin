@@ -92,7 +92,7 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
         variant="ghost"
         // Border is left as the ghost default (ss-hairline-strong, 1px) so it
         // matches the hamburger button and the signed-in account button.
-        className={`!text-ss-ink ${compact ? "!px-[14px] !py-[9px] !text-[14px]" : "!px-[18px] !py-[9px]"}`}
+        className={`!text-ss-ink ${compact ? "!px-[14px] max-[374px]:!px-3 !py-[9px] !text-[14px]" : "!px-[18px] !py-[9px]"}`}
         onClick={handleSignIn}
         disabled={busy}
       >
