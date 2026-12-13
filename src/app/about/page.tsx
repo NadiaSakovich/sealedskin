@@ -36,9 +36,8 @@ export default function AboutPage() {
           className="shrink-0 w-[88px] h-[88px] sm:w-28 sm:h-28 rounded-full object-cover border border-ss-hairline ring-4 ring-ss-accent-tint"
         />
         <p className="text-[16.5px] leading-[1.6] text-ss-ink-soft [text-wrap:pretty]">
-          I&rsquo;m an electrical engineer. Years ago, in an earlier career, I was a front-end web
-          developer. SealedSkin is a hobby project - a small thing built on the weekends, for anyone
-          who wants to take better care of their skin and has no idea where to start.
+          SealedSkin is my hobby project - a small thing built on the weekends, for anyone who wants
+          to take better care of their skin and has no idea where to start.
         </p>
       </div>
 
