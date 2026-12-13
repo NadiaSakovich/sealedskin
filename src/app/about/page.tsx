@@ -28,10 +28,10 @@ export default function AboutPage() {
 
       <div className="flex items-start gap-4 sm:gap-5">
         <Image
-          src="/about/nadia.jpg"
+          src="/about/nadia-2.jpg"
           alt="Nadia, who built SealedSkin"
-          width={512}
-          height={512}
+          width={384}
+          height={384}
           priority
           className="shrink-0 w-[88px] h-[88px] sm:w-28 sm:h-28 rounded-full object-cover border border-ss-hairline ring-4 ring-ss-accent-tint"
         />
