@@ -48,7 +48,7 @@ export function IngredientsView({
         })}
       </div>
 
-      <div className="flex items-center justify-between mt-6">
+      <div className="flex flex-col-reverse items-center gap-3 mt-6 min-[480px]:flex-row min-[480px]:justify-between">
         <Button variant="ghost" onClick={onBack}><Arrow back /> Back</Button>
         <Button onClick={onContinue}>See my routine <Arrow /></Button>
       </div>
