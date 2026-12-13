@@ -20,10 +20,8 @@ const isDarkServer = () => false;
  * The actual theme is applied as early as possible by the inline script in
  * `layout.tsx` (no-flash). This component mirrors that state into a toggle and
  * persists changes to `localStorage` under the `ss-theme` key.
- *
- * `full` stretches the control into a labeled row for the mobile menu layout.
  */
-export function ThemeToggle({ full = false }: { full?: boolean }) {
+export function ThemeToggle() {
   // Mirror the DOM's theme class straight into render — no in-effect state sync.
   const dark = useSyncExternalStore(subscribeToTheme, isDark, isDarkServer);
 
@@ -53,22 +51,6 @@ export function ThemeToggle({ full = false }: { full?: boolean }) {
       </span>
     </span>
   );
-
-  if (full) {
-    return (
-      <button
-        type="button"
-        onClick={toggle}
-        role="switch"
-        aria-checked={dark}
-        aria-label="Toggle dark mode"
-        className="flex w-full items-center justify-between gap-3 border-none bg-transparent cursor-pointer px-1 py-[10px] font-body text-[15.5px] font-medium text-ss-ink-soft tracking-[-0.01em]"
-      >
-        <span>{dark ? "Dark mode" : "Light mode"}</span>
-        {Switch}
-      </button>
-    );
-  }
 
   return (
     <button
