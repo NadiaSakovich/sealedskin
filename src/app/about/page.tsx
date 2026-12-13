@@ -30,8 +30,8 @@ export default function AboutPage() {
         <Image
           src="/about/nadia-2.jpg"
           alt="Nadia, who built SealedSkin"
-          width={384}
-          height={384}
+          width={680}
+          height={680}
           priority
           className="shrink-0 w-[88px] h-[88px] sm:w-28 sm:h-28 rounded-full object-cover border border-ss-hairline ring-4 ring-ss-accent-tint"
         />
