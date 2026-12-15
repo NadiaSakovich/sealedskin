@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Routine, RoutineStep } from "../../types";
 import { Button } from "../ui/Button";
 import { Arrow } from "../ui/Arrow";
@@ -38,7 +39,9 @@ export function RoutineView({
   onContinue,
   onBack,
   minimal = false,
+  aside,
 }: {
+  aside?: ReactNode;
   routine: Routine;
   onContinue: () => void;
   onBack: () => void;
@@ -52,7 +55,7 @@ export function RoutineView({
   const notes = minimal ? [minimalCleanseTip, ...routine.notes] : routine.notes;
   return (
     <div className="py-0.5">
-      <ResultsEyebrow step={3} />
+      <ResultsEyebrow step={3} aside={aside} />
       <h1 className={resHeadlineClass}>Your everyday routine</h1>
       <p className={resIntroClass}>
         Work top to bottom, lightest textures first and richest last. These are product types and actives.

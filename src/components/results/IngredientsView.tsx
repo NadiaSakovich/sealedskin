@@ -1,11 +1,13 @@
+import type { ReactNode } from "react";
 import type { ScoredActive } from "../../types";
 import { Button } from "../ui/Button";
 import { Arrow } from "../ui/Arrow";
 import { ResultsEyebrow, resHeadlineClass, resIntroClass } from "./NeedsSummary";
 
 export function IngredientsView({
-  picked, sensitive, onContinue, onBack,
+  picked, sensitive, onContinue, onBack, aside,
 }: {
+  aside?: ReactNode;
   picked: ScoredActive[];
   sensitive: boolean;
   onContinue: () => void;
@@ -13,7 +15,7 @@ export function IngredientsView({
 }) {
   return (
     <div className="py-0.5">
-      <ResultsEyebrow step={2} />
+      <ResultsEyebrow step={2} aside={aside} />
       <h1 className={resHeadlineClass}>Ingredients &amp; actives to look for</h1>
       <p className={resIntroClass}>
         These are the ingredients matched to your skin. Look for them on the label. You don&rsquo;t need all of

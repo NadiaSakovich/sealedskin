@@ -3,16 +3,25 @@ import { Button } from "../ui/Button";
 import { Arrow } from "../ui/Arrow";
 import { MiniChip } from "../ui/Chips";
 
-export function ResultsEyebrow({ step, total = 4 }: { step: number; total?: number }) {
+/**
+ * "Your routine · step N of 4", with an optional `aside` (the "Personalised by
+ * AI" note, plus the model picker when it is active) sharing its row: eyebrow
+ * left, aside right from `sm` up. On phones they stack, both left-aligned, with
+ * the aside on top so the eyebrow stays directly above the heading it labels.
+ */
+export function ResultsEyebrow({ step, total = 4, aside }: { step: number; total?: number; aside?: ReactNode }) {
   return (
-    <div className="flex items-center gap-2 mb-3">
-      <span className="font-mono text-[11.5px] tracking-[0.13em] uppercase text-ss-accent-ink">Your routine</span>
-      <span className="flex gap-[5px]">
-        {Array.from({ length: total }).map((_, i) => (
-          <span key={i} className={`w-[6px] h-[6px] rounded-full ${i + 1 <= step ? "bg-ss-accent" : "bg-ss-track"}`} />
-        ))}
-      </span>
-      <span className="font-mono text-[11.5px] text-ss-ink-faint">step {step} of {total}</span>
+    <div className="mb-3 flex flex-col-reverse items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-[11.5px] tracking-[0.13em] uppercase text-ss-accent-ink">Your routine</span>
+        <span className="flex gap-[5px]">
+          {Array.from({ length: total }).map((_, i) => (
+            <span key={i} className={`w-[6px] h-[6px] rounded-full ${i + 1 <= step ? "bg-ss-accent" : "bg-ss-track"}`} />
+          ))}
+        </span>
+        <span className="font-mono text-[11.5px] text-ss-ink-faint">step {step} of {total}</span>
+      </div>
+      {aside}
     </div>
   );
 }
@@ -24,8 +33,9 @@ export const resIntroClass = "text-[15.5px] leading-[1.55] text-ss-ink-soft m-0 
 interface Chip { label: string; solid?: boolean }
 
 export function NeedsSummary({
-  chips, paragraph, needs, onContinue, onBack,
+  chips, paragraph, needs, onContinue, onBack, aside,
 }: {
+  aside?: ReactNode;
   chips: Chip[];
   paragraph: ReactNode;
   needs: string[];
@@ -34,7 +44,7 @@ export function NeedsSummary({
 }) {
   return (
     <div className="py-0.5">
-      <ResultsEyebrow step={1} />
+      <ResultsEyebrow step={1} aside={aside} />
       <h1 className={resHeadlineClass}>What your skin needs</h1>
 
       <div className="flex flex-wrap gap-[7px] mb-5">
