@@ -25,7 +25,8 @@ import { IngredientsView } from "./results/IngredientsView";
 import { RoutineView } from "./results/RoutineView";
 import { ShopView } from "./results/ShopView";
 import { SaveRoutine } from "./results/SaveRoutine";
-import { ModelPicker, DEFAULT_AI_MODEL } from "./results/ModelPicker";
+import { ModelPicker } from "./results/ModelPicker";
+import { DEFAULT_AI_MODEL } from "@/lib/ai/models";
 import { GroundingSources } from "./results/GroundingSources";
 import {
   buildAiResult,
@@ -392,7 +393,9 @@ export default function SkinQuiz() {
   }
 
   // Small control bar shown atop every results screen: the model switch + a
-  // note on whether this routine is AI- or locally-built.
+  // note on whether this routine is AI- or locally-built. The switch renders
+  // nothing while only one model is offered (see lib/ai/models.ts), so the
+  // note carries `ml-auto` to stay right-aligned on its own.
   const resultsTopBar = (source: "ai" | "local") => (
     <div className="mb-3 flex items-center justify-between gap-3 flex-wrap">
       <ModelPicker
@@ -400,7 +403,7 @@ export default function SkinQuiz() {
         onChange={(m) => { setSelectedModel(m); startBuild(m); }}
         busy={building}
       />
-      <span className="font-mono text-[11px] text-ss-ink-faint">
+      <span className="ml-auto font-mono text-[11px] text-ss-ink-faint">
         {source === "ai" ? "Personalised by AI" : aiError ? "Offline routine · AI unavailable" : "Offline routine"}
       </span>
     </div>
