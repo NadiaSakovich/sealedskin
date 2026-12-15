@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createProvider } from "@/lib/ai";
 import { buildRoutine } from "@/lib/ai/agent";
+import { isAllowedModel } from "@/lib/ai/models";
 import type { QuizAnswer } from "@/lib/domain/types";
 import {
   logger,
@@ -15,19 +16,13 @@ import { optionalUser } from "@/lib/firebase/optionalUser";
 // Node runtime (longer timeouts, full fetch), not the edge runtime.
 export const runtime = "nodejs";
 
-// The two-step grounded pipeline takes ~12s (3.5-flash-lite) to ~13s (3.7-flash),
+// The two-step grounded pipeline takes ~11-12s on 3.5-flash-lite (a Flash model was ~13s),
 // so this route needs a much longer budget than a normal request. Pinned
 // explicitly rather than relying on the host's default, which has changed
 // before; 60s leaves headroom without letting a wedged call hang for minutes.
 // If this is ever too low the symptom is silent: the fetch fails and the quiz
 // falls back to the local routine logic.
 export const maxDuration = 60;
-
-/**
- * Models the UI is allowed to request. Anything else falls back to the env /
- * provider default — the client can't make us call an arbitrary model.
- */
-const ALLOWED_MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash"];
 
 /** Pull a couple of answers worth logging, without dumping the whole quiz. */
 function answerSummary(answers: QuizAnswer[]) {
@@ -73,10 +68,10 @@ export async function POST(req: Request) {
     );
   }
 
-  const model =
-    typeof body.model === "string" && ALLOWED_MODELS.includes(body.model)
-      ? body.model
-      : undefined;
+  // Only models listed in lib/ai/models.ts may be requested; anything else
+  // falls back to the env / provider default, so the client can't make us
+  // call an arbitrary model.
+  const model = isAllowedModel(body.model) ? body.model : undefined;
 
   const summary = answerSummary(answers);
   logger.info("routine.start", { ...user, requestedModel: model ?? null, ...summary });

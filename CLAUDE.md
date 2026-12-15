@@ -70,8 +70,12 @@ The routine-building engine is an AI model, model-agnostic so the model can be s
 - `src/lib/domain/types.ts` — `QuizAnswer`, `AiRoutineOutput`, `SkincareRoutine`, `SaveQuizRequest`,
   `UserRecord` (the AI/persistence contract; distinct from the design's `src/types.ts`).
 - `src/app/api/routine/route.ts` — `POST /api/routine` { answers, model? } → { output, grounding?,
-  model }. Node runtime; `ALLOWED_MODELS` whitelists which models the client may request (else falls
-  back to the env/provider default — the client can't force an arbitrary model).
+  model }. Node runtime; `isAllowedModel()` (from `lib/ai/models.ts`) whitelists which models the
+  client may request (else falls back to the env/provider default — the client can't force an
+  arbitrary model).
+- `src/lib/ai/models.ts` — `AI_MODELS`, the **single list** of routine models the app offers (first
+  entry = `DEFAULT_AI_MODEL`). Both the API whitelist and `ModelPicker` read it. Zero imports, like
+  `personas.ts`, so the client can import it.
 - `.env.example` — copy to `.env.local` and set `GEMINI_API_KEY` (get one at
   https://aistudio.google.com/apikey). `.env.local` is git-ignored.
 
@@ -80,7 +84,7 @@ The routine-building engine is an AI model, model-agnostic so the model can be s
 response) it soft-falls-back to the design's LOCAL logic (`recommendActives`/`buildRoutine` in
 `src/data/actives.ts`) via `buildLocalResult`, so the user is never stuck — the chosen path is
 tagged on `RoutineResult.source`. `ModelPicker` (atop each results screen) switches model and
-rebuilds; `GroundingSources` renders Gemini grounding when present. Without `GEMINI_API_KEY` set,
+rebuilds — currently **deactivated** (see below); `GroundingSources` renders Gemini grounding when present. Without `GEMINI_API_KEY` set,
 you always get the local fallback (tagged "Standard routine · AI unavailable").
 
 ### Two-step agent (the key constraint)
@@ -117,8 +121,21 @@ routine *and* shop screens, which read as redundant. Don't restyle the chip mark
 require it unmodified); the wrapper carries `min-w-0` so Google's nowrap carousel scrolls inside the
 reading column instead of overflowing it.
 
-`ModelPicker` is **TEMPORARY** (`// TEMPORARY` marked) — a dev switch between the two models so the
-user can compare; to be removed once one model is chosen.
+**`ModelPicker` is deactivated, not removed** (Dec 2026). The user chose to run a single model,
+**`gemini-3.5-flash-lite`**, but wants to be able to compare two again later. So `AI_MODELS` in
+`lib/ai/models.ts` holds one entry and `ModelPicker` **renders nothing while the list has fewer than
+two models**. To bring it back: add a second entry there (a commented-out `gemini-4-hydrogen` line
+shows the shape); the picker reappears and the API accepts the new id, with no other change. Check a
+newly added model against the thinking-budget gotcha first — `gemini-3.8-flash` and
+`gemini-4-hydrogen` use thinking *levels* rather than a budget, and `agent.ts` still sends budgets
+(512 / 1), which is untested on them. The results top bar's "Personalised by AI" note carries
+`ml-auto` so it stays right-aligned when the picker is hidden.
+
+Model landscape as checked on 2026-12-15 (Google's AI Studio docs): `gemini-3.7-flash` is
+**deprecated** and silently routed to `gemini-3.8-flash`; `3.5-flash-lite` is still the newest
+Flash-Lite (Stable, no shutdown date); `gemini-4-hydrogen` is the newest free-tier Flash-class model
+(Stable, ≈3× Flash-Lite's per-token price). **Google Search grounding is paid-only on every one of
+them** (5,000 free searches/month shared across Gemini 3+, then $14 per 1,000).
 
 ## Quiz flow (current)
 
@@ -1338,8 +1355,6 @@ client path drives normally:
   prompt (it exists to fight voicelessness, which a character does not have), so "journey",
   "elevate", "powerhouse" and "game-changer" are only blocked in the routine copy. Promoting two or
   three of the worst into `STYLE_RULES` would close it without touching the split.
-- **Pick one model and remove the temporary `ModelPicker`** (the user plans to compare
-  `3.5-flash-lite` vs `3.7-flash`, then keep one and delete the switch).
 - Add an explicit **account-creation prompt** after results (the pieces exist — auth + `SaveRoutine`
   + the `/profile` page — but there's no dedicated "save & track vs. continue without an account"
   moment yet).
@@ -1355,7 +1370,6 @@ client path drives normally:
   is derived from list position, not stored). (A **delete** action now exists.)
 - Flesh out the static pages further / add real nav destinations as the marketing site grows.
 - Optionally delete `design-incoming/` once no longer needed as reference.
-- Mind AI latency vs. serverless timeouts if/when deploying the grounded `3.7-flash` path.
 - Consider basic CI (`tsc --noEmit` + `next build`) — the `README.md` and the Vercel deploy are done.
 - **Spot-check the EU catalog replacements** added when The Ordinary was re-tagged to `us`: the
   INKEY List / Geek & Gorgeous / Medik8 / Nip+Fab / Facetheory entries came from model knowledge,

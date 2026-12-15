@@ -1,15 +1,11 @@
 "use client";
 
-// TEMPORARY — a dev-facing switch to compare Gemini models on the results
-// screens. Remove this component (and its usages in SkinQuiz) once a single
-// model is chosen.
+import { AI_MODELS } from "@/lib/ai/models";
 
-export const AI_MODELS = [
-  { id: "gemini-3.5-flash-lite", label: "3.5 Flash-Lite" },
-  { id: "gemini-3.7-flash", label: "3.7 Flash" },
-];
-
-export const DEFAULT_AI_MODEL = AI_MODELS[0].id;
+// A dev-facing switch to compare Gemini models on the results screens.
+// Currently DEACTIVATED: it renders nothing while `AI_MODELS` (lib/ai/models.ts)
+// lists a single model. Add a second model there to bring it back; nothing
+// else needs to change.
 
 export function ModelPicker({
   value,
@@ -20,6 +16,8 @@ export function ModelPicker({
   onChange: (model: string) => void;
   busy: boolean;
 }) {
+  if (AI_MODELS.length < 2) return null;
+
   return (
     <label className="inline-flex items-center gap-2 font-mono text-[11px] text-ss-ink-faint">
       <span className="uppercase tracking-[0.08em]">Engine</span>
