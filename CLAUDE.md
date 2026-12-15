@@ -128,8 +128,11 @@ two models**. To bring it back: add a second entry there (a commented-out `gemin
 shows the shape); the picker reappears and the API accepts the new id, with no other change. Check a
 newly added model against the thinking-budget gotcha first — `gemini-3.8-flash` and
 `gemini-4-hydrogen` use thinking *levels* rather than a budget, and `agent.ts` still sends budgets
-(512 / 1), which is untested on them. The results top bar's "Personalised by AI" note carries
-`ml-auto` so it stays right-aligned when the picker is hidden.
+(512 / 1), which is untested on them. The "Personalised by AI" note (and the picker, when active)
+is handed to each results screen as an `aside` prop, which `ResultsEyebrow` (`NeedsSummary.tsx`) puts
+on the **same row** as "Your routine · step N of 4": eyebrow left, note right from `sm` up; on phones
+they stack, both left-aligned, note on top (`flex-col-reverse`) so the eyebrow stays directly above
+its heading. (It used to be a separate bar above the eyebrow, which left a gap once the picker hid.)
 
 Model landscape as checked on 2026-12-15 (Google's AI Studio docs): `gemini-3.7-flash` is
 **deprecated** and silently routed to `gemini-3.8-flash`; `3.5-flash-lite` is still the newest

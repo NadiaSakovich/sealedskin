@@ -392,18 +392,18 @@ export default function SkinQuiz() {
     return buildLocalResult(profile, analysis, CONCERNS, GOALS);
   }
 
-  // Small control bar shown atop every results screen: the model switch + a
-  // note on whether this routine is AI- or locally-built. The switch renders
-  // nothing while only one model is offered (see lib/ai/models.ts), so the
-  // note carries `ml-auto` to stay right-aligned on its own.
+  // The model switch + a note on whether this routine is AI- or locally-built.
+  // Handed to each results screen as `aside`, which puts it on the same row as
+  // the "Your routine · step N of 4" eyebrow (stacked on phones). The switch
+  // renders nothing while only one model is offered (see lib/ai/models.ts).
   const resultsTopBar = (source: "ai" | "local") => (
-    <div className="mb-3 flex items-center justify-between gap-3 flex-wrap">
+    <div className="flex items-center gap-3 flex-wrap">
       <ModelPicker
         value={selectedModel}
         onChange={(m) => { setSelectedModel(m); startBuild(m); }}
         busy={building}
       />
-      <span className="ml-auto font-mono text-[11px] text-ss-ink-faint">
+      <span className="font-mono text-[11px] text-ss-ink-faint">
         {source === "ai" ? "Personalised by AI" : aiError ? "Offline routine · AI unavailable" : "Offline routine"}
       </span>
     </div>
@@ -688,8 +688,7 @@ export default function SkinQuiz() {
     return (
       <Shell {...shellProps}>
         <Screen screenKey="r-needs" dir={dir}>
-          {resultsTopBar(result.source)}
-          <NeedsSummary chips={chips} paragraph={summary.paragraph} needs={summary.needs} onContinue={() => go(R_INGREDIENTS)} onBack={() => go(FINISH, "back")} />
+          <NeedsSummary aside={resultsTopBar(result.source)} chips={chips} paragraph={summary.paragraph} needs={summary.needs} onContinue={() => go(R_INGREDIENTS)} onBack={() => go(FINISH, "back")} />
         </Screen>
       </Shell>
     );
@@ -701,8 +700,7 @@ export default function SkinQuiz() {
     return (
       <Shell {...shellProps}>
         <Screen screenKey="r-ingredients" dir={dir}>
-          {resultsTopBar(result.source)}
-          <IngredientsView picked={result.picked} sensitive={result.profile.sensitivity === "high"} onContinue={() => go(R_ROUTINE)} onBack={() => go(R_NEEDS, "back")} />
+          <IngredientsView aside={resultsTopBar(result.source)} picked={result.picked} sensitive={result.profile.sensitivity === "high"} onContinue={() => go(R_ROUTINE)} onBack={() => go(R_NEEDS, "back")} />
         </Screen>
       </Shell>
     );
@@ -714,8 +712,7 @@ export default function SkinQuiz() {
     return (
       <Shell {...shellProps}>
         <Screen screenKey="r-routine" dir={dir}>
-          {resultsTopBar(result.source)}
-          <RoutineView routine={result.routine} minimal={commitment === "minimal"} onContinue={() => go(R_SHOP)} onBack={() => go(R_INGREDIENTS, "back")} />
+          <RoutineView aside={resultsTopBar(result.source)} routine={result.routine} minimal={commitment === "minimal"} onContinue={() => go(R_SHOP)} onBack={() => go(R_INGREDIENTS, "back")} />
         </Screen>
       </Shell>
     );
@@ -740,8 +737,8 @@ export default function SkinQuiz() {
     return (
       <Shell {...shellProps}>
         <Screen screenKey="r-shop" dir={dir}>
-          {resultsTopBar(result.source)}
           <ShopView
+            aside={resultsTopBar(result.source)}
             routine={routine}
             region={profile.region}
             regionLabel={profile.regionLabel}

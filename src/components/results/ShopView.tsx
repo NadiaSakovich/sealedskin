@@ -107,8 +107,9 @@ function ShopBlock({
 }
 
 export function ShopView({
-  routine, region, regionLabel, onBack, onRestart, saveSlot, productsByType,
+  routine, region, regionLabel, onBack, onRestart, saveSlot, productsByType, aside,
 }: {
+  aside?: ReactNode;
   routine: Routine;
   region: RegionId;
   regionLabel: string | null;
@@ -174,7 +175,7 @@ export function ShopView({
   };
   return (
     <div className="py-0.5">
-      <ResultsEyebrow step={4} />
+      <ResultsEyebrow step={4} aside={aside} />
       <h1 className={resHeadlineClass}>Products for your routine</h1>
       <p className={resIntroClass}>
         Three picks at different prices for every step
